@@ -85,3 +85,7 @@ For a whole Tiny Tapeout project, start from the **`pioscope-tt-template`** repo
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). The RP2040 PIO instruction set is Raspberry Pi Ltd's; this project models it from the public RP2040 datasheet and is not affiliated with Raspberry Pi.
+
+---
+
+Part of **[SHaRC](https://sheffield-chip-design-team.github.io/SHaRC/)**, the University of Sheffield's student-led chip design group.
