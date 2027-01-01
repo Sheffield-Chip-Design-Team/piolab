@@ -1,6 +1,11 @@
-![](../../workflows/ci/badge.svg)
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/piolab-dark.svg">
+    <img src="docs/logo/piolab-light.svg" width="435" alt="PIOLab: a framework for designing programmable-IO instruction sets">
+  </picture>
+</h1>
 
-# PIOLab: a framework for designing programmable-IO instruction sets
+![ci](../../workflows/ci/badge.svg)
 
 PIOLab is a pre-RTL toolkit for PIO-style programmable IO engines, like the RP2040's PIO. You describe an instruction set in one yaml file, and you get:
 - an **assembler** with good errors;
@@ -66,7 +71,7 @@ uv run piolab isa-docs && uv run piolab arch --write && uv run piolab sim blink
 - **Co-developing PIOLab and your pack.** Use an editable path instead of the git source: `[tool.uv.sources] piolab = { path = "../piolab", editable = true }`. `new-pack` writes this line itself when it runs from a PIOLab checkout, or pass `--piolab PATH_OR_URL`. In CI, check PIOLab out next to your project at a fixed ref (a tag once there are releases).
 - **Tests.** The pytest plugin is installed with PIOLab, so any project gets the `bench` and `golden` fixtures and the `--backend`, `--model`, `--dut`, `--waves` and `--update-golden` options without a conftest.
 - **Python.** 3.12 or 3.13. cocotb does not support 3.14 yet.
-- **A tapeout.** Start from the `pioscope-tt-template` repository (below).
+- **A tapeout.** Start from [Tiny Tapeout's IHP template](https://github.com/TinyTapeout/ttihp-verilog-template) ([below](#tiny-tapeout)).
 
 ## Contributing
 
@@ -80,7 +85,7 @@ uv run piolab isa-docs && uv run piolab arch --write && uv run piolab sim blink
 
 The bench models a [Tiny Tapeout](https://tinytapeout.com) tile: the DUT's pads are its `ui`/`uo`/`uio` pins. The RTL backend drives any `tt_um_*` top through the packaged harness (`piolab/bench/rtl/tb.v`).
 
-For a whole Tiny Tapeout project, start from the **`pioscope-tt-template`** repository. It is the Tiny Tapeout IHP Verilog template (GDS, FPGA, docs and test actions, the cocotb flow), with PIOLab as its bench.
+For a whole Tiny Tapeout project, start from [Tiny Tapeout's IHP Verilog template](https://github.com/TinyTapeout/ttihp-verilog-template) (GDS, FPGA, docs and test actions, the cocotb flow) and add PIOLab as its bench.
 
 ## License
 
